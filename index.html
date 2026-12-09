@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Vitor Ramos — Links</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#333333',
+            'light-primary': '#333333',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#333333',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#5F5E5E',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#F3F0F0',
+            'light-on-secondary-container': '#333333',
+            'light-background': '#FFFFFF',
+            'light-on-background': '#333333',
+            'light-surface': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F7F7F7',
+            'light-surface-container': '#F3F0F0',
+            'light-surface-container-high': '#EBEBEB',
+            'light-on-surface': '#333333',
+            'light-on-surface-variant': '#5F5E5E',
+            'light-outline': '#747878',
+            'light-outline-variant': '#E4E2E1',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '20px'
+          },
+          fontFamily: {
+            'display': ['"PT Serif Caption"', 'sans-serif'],
+            'headline': ['"PT Serif Caption"', 'sans-serif'],
+            'title': ['"PT Sans"', 'sans-serif'],
+            'body': ['"PT Sans"', 'sans-serif'],
+            'label': ['"PT Sans"', 'sans-serif'],
+            'mono': ['"PT Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+            'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+            'label-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;family=PT+Sans:wght@400;700&amp;family=PT+Serif+Caption&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface flex flex-col items-center px-page-margin py-gutter-xl">
+    <div class="w-full max-w-md flex-1 flex flex-col justify-between gap-section">
+      <header class="w-full flex items-center justify-between gap-gutter-md">
+        <a href="https://vitorramos.com" target="_blank" rel="noopener noreferrer" aria-label="Site oficial de Vitor Ramos" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary transition-colors hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+        </a>
+        <button id="share-page-btn" type="button" aria-label="Compartilhar página" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface transition-colors hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+        </button>
+      </header>
+
+      <main class="w-full flex-1 flex flex-col items-center gap-section">
+        <section aria-label="Perfil" class="w-full flex flex-col items-center text-center gap-gutter-md">
+          <div role="img" aria-label="Avatar de Vitor Ramos" class="flex items-center justify-center w-24 h-24 rounded-full bg-light-primary p-gutter-xs shadow-sm">
+            <div class="flex items-center justify-center w-full h-full rounded-full border border-light-on-primary">
+              <span class="font-display text-display-lg-mobile text-light-on-primary">VR</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance">Vitor Ramos</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Profissional e Professor de Tecnologia</p>
+          </div>
+        </section>
+
+        <figure class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-xl py-gutter-lg text-center shadow-sm">
+          <blockquote class="font-display text-title-md leading-relaxed text-light-on-surface">“Nem todos os que vagueiam estão perdidos.”</blockquote>
+          <figcaption class="mt-gutter-sm font-body text-label-sm text-light-on-surface-variant">— J.R.R. Tolkien, <cite>A Sociedade do Anel</cite></figcaption>
+        </figure>
+
+        <nav aria-label="Links principais" class="w-full flex flex-col gap-gutter-md">
+          <a href="mailto:adm@vitorramos.com" class="group flex items-center justify-between gap-gutter-md w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm transition-colors hover:bg-light-surface-container-low hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="flex items-center justify-center w-11 h-11 rounded-md bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+            </span>
+            <span class="flex flex-col items-center text-center min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface">E-mail</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">adm@vitorramos.com</span>
+            </span>
+            <span role="button" tabindex="0" aria-label="Copiar endereço de e-mail" data-copy-value="adm@vitorramos.com" class="copy-trigger flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            </span>
+          </a>
+
+          <a href="https://vitorramos.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-gutter-md w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm transition-colors hover:bg-light-surface-container-low hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="flex items-center justify-center w-11 h-11 rounded-md bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">language</span>
+            </span>
+            <span class="flex flex-col items-center text-center min-w-0 flex-1">
+              <span class="font-label text-label-lg text-light-on-surface">Site Oficial</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">vitorramos.com</span>
+            </span>
+            <span role="button" tabindex="0" aria-label="Copiar endereço do site" data-copy-value="https://vitorramos.com" class="copy-trigger flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            </span>
+          </a>
+        </nav>
+      </main>
+
+      <footer class="w-full flex flex-col items-center gap-gutter-sm pt-gutter-lg">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">@vitorramos</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-gutter-xl left-1/2 -translate-x-1/2 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm shadow-md opacity-0 pointer-events-none transition-opacity duration-200">
+    <span id="copy-toast-text" class="font-label text-label-sm">Copiado para a área de transferência</span>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('copy-toast');
+      var toastText = document.getElementById('copy-toast-text');
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2000);
+      }
+
+      function copyText(value, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(function () {
+            showToast(label);
+          }).catch(function () {
+            showToast('Não foi possível copiar automaticamente');
+          });
+        } else {
+          showToast('Recurso de cópia indisponível neste navegador');
+        }
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach(function (trigger) {
+        function copyValue(event) {
+          if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          var value = trigger.getAttribute('data-copy-value');
+          if (value) copyText(value, 'Copiado: ' + value);
+        }
+        trigger.addEventListener('click', copyValue);
+        trigger.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') copyValue(event);
+        });
+      });
+
+      var shareBtn = document.getElementById('share-page-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          copyText('https://vitorramos.com', 'Link da página copiado');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
