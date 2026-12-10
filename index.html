@@ -104,21 +104,41 @@
 
       <main class="w-full flex-1 flex flex-col items-center gap-section">
         <section aria-label="Perfil" class="w-full flex flex-col items-center text-center gap-gutter-md">
-          <div role="img" aria-label="Avatar de Vitor Ramos" class="flex items-center justify-center w-24 h-24 rounded-full bg-light-primary p-gutter-xs shadow-sm">
-            <div class="flex items-center justify-center w-full h-full rounded-full border border-light-on-primary">
-              <span class="font-display text-display-lg-mobile text-light-on-primary">VR</span>
-            </div>
-          </div>
+          <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md ring-1 ring-light-outline-variant">
+            <img src="data:image/webp;base64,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" alt="Imagem de perfil" class="w-full h-full object-cover"></div>
           <div class="flex flex-col items-center gap-gutter-xs">
             <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance">Vitor Ramos</h1>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Profissional e Professor de Tecnologia</p>
           </div>
         </section>
 
-        <figure class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-xl py-gutter-lg text-center shadow-sm">
-          <blockquote class="font-display text-title-md leading-relaxed text-light-on-surface">“Nem todos os que vagueiam estão perdidos.”</blockquote>
-          <figcaption class="mt-gutter-sm font-body text-label-sm text-light-on-surface-variant">— J.R.R. Tolkien, <cite>A Sociedade do Anel</cite></figcaption>
+        <figure id="quote-card" class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-xl py-gutter-lg text-center shadow-sm" aria-live="polite">
+          <blockquote id="quote-text" class="font-display text-title-md leading-relaxed text-light-on-surface transition-opacity duration-500">“Nem todos os que vagueiam estão perdidos.”</blockquote>
+          <figcaption id="quote-source" class="mt-gutter-sm font-body text-label-sm text-light-on-surface-variant">— J.R.R. Tolkien, <cite>A Sociedade do Anel</cite></figcaption>
+          <div class="mt-4 flex justify-center gap-2" aria-label="Navegação das citações">
+            <button class="quote-dot w-2.5 h-2.5 rounded-full bg-light-primary" aria-label="Citação 1" aria-pressed="true" data-quote="0"></button>
+            <button class="quote-dot w-2.5 h-2.5 rounded-full bg-light-outline-variant" aria-label="Citação 2" aria-pressed="false" data-quote="1"></button>
+            <button class="quote-dot w-2.5 h-2.5 rounded-full bg-light-outline-variant" aria-label="Citação 3" aria-pressed="false" data-quote="2"></button>
+          </div>
         </figure>
+
+        <section class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-lg shadow-sm" aria-label="Player de música clássica">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary"><span class="material-symbols-outlined" aria-hidden="true">music_note</span></span>
+            <div class="text-left"><h2 class="font-label text-label-lg text-light-on-surface">Música clássica</h2><p class="font-body text-label-sm text-light-on-surface-variant">Seleção instrumental para ouvir enquanto navega</p></div>
+          </div>
+          <label for="classical-track" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Escolha uma faixa</label>
+          <select id="classical-track" class="w-full rounded-lg border border-light-outline-variant bg-white px-3 py-2 text-sm text-light-on-surface mb-3">
+            <option value="0">J. S. Bach — Prelúdio em Dó maior, BWV 846</option>
+            <option value="1">J. S. Bach — Suíte para Violoncelo nº 1: Prelúdio</option>
+            <option value="2">J. S. Bach — Prelúdio em Lá menor, BWV 543</option>
+          </select>
+          <audio id="classical-audio" controls preload="none" class="w-full">
+            <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg" type="audio/ogg">
+            Seu navegador não oferece suporte ao player de áudio.
+          </audio>
+          <p id="track-credit" class="mt-2 font-body text-label-sm text-light-on-surface-variant">Gravação CC0 — Wikimedia Commons. Reprodução sob demanda.</p>
+        </section>
 
         <nav aria-label="Links principais" class="w-full flex flex-col gap-gutter-md">
           <a href="mailto:adm@vitorramos.com" class="group flex items-center justify-between gap-gutter-md w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm transition-colors hover:bg-light-surface-container-low hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
@@ -204,6 +224,52 @@
         });
       });
 
+      var quotes = [
+        { text: '“Nem todos os que vagueiam estão perdidos.”', source: '— J.R.R. Tolkien, <cite>A Sociedade do Anel</cite>' },
+        { text: '“Tudo o que temos de decidir é o que fazer com o tempo que nos é dado.”', source: '— J.R.R. Tolkien, <cite>A Sociedade do Anel</cite>' },
+        { text: '“Há algum bem neste mundo, e vale a pena lutar por ele.”', source: '— J.R.R. Tolkien, <cite>As Duas Torres</cite>' }
+      ];
+      var quoteIndex = 0;
+      var quoteText = document.getElementById('quote-text');
+      var quoteSource = document.getElementById('quote-source');
+      var quoteDots = Array.prototype.slice.call(document.querySelectorAll('.quote-dot'));
+      function showQuote(index) {
+        quoteIndex = index;
+        quoteText.style.opacity = '0';
+        window.setTimeout(function () {
+          quoteText.textContent = quotes[index].text;
+          quoteSource.innerHTML = quotes[index].source;
+          quoteText.style.opacity = '1';
+        }, 220);
+        quoteDots.forEach(function (dot, i) {
+          dot.classList.toggle('bg-light-primary', i === index);
+          dot.classList.toggle('bg-light-outline-variant', i !== index);
+          dot.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        });
+      }
+      quoteDots.forEach(function (dot) {
+        dot.addEventListener('click', function () { showQuote(Number(dot.getAttribute('data-quote'))); });
+      });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setInterval(function () { showQuote((quoteIndex + 1) % quotes.length); }, 6500);
+      }
+
+      var audio = document.getElementById('classical-audio');
+      var trackSelect = document.getElementById('classical-track');
+      var trackCredit = document.getElementById('track-credit');
+      var tracks = [
+        { url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg', credit: 'J. S. Bach — BWV 846 · Gravação CC0 · Wikimedia Commons' },
+        { url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bach_Cello_Suite_1_Prelude_%28BWV_1007%29_Played_by_Chris.ogg', credit: 'J. S. Bach — BWV 1007 · Gravação CC0 · Wikimedia Commons' },
+        { url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Johann_Sebastian_Bach_Prelude_in_A_minor_BWV_543_Robert_K%C3%B6bler_Silbermann-Organ.mp3', credit: 'J. S. Bach — BWV 543 · Gravação CC BY 1.0 · Wikimedia Commons' }
+      ];
+      trackSelect.addEventListener('change', function () {
+        var track = tracks[Number(trackSelect.value)];
+        audio.src = track.url;
+        trackCredit.textContent = track.credit;
+        audio.load();
+        audio.play().catch(function () {});
+      });
+
       var shareBtn = document.getElementById('share-page-btn');
       if (shareBtn) {
         shareBtn.addEventListener('click', function () {
@@ -212,5 +278,10 @@
       }
     })();
   </script>
+<style>
+    #classical-audio { height: 42px; }
+    .quote-dot:focus-visible { outline: 2px solid #333; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { #quote-text { transition: none !important; } }
+  </style>
 </body>
 </html>
