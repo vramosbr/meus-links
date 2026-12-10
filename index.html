@@ -132,6 +132,21 @@
       .scroll-reveal { opacity: 1; transform: none; }
     }
   </style>
+
+  <style id="lotr-carousel-style">
+    .lotr-carousel { overflow: hidden; position: relative; width: 100%; border-radius: 18px; }
+    .lotr-carousel::before, .lotr-carousel::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 22px; pointer-events: none; }
+    .lotr-carousel::before { left: 0; background: linear-gradient(90deg, #f7f7f7, transparent); }
+    .lotr-carousel::after { right: 0; background: linear-gradient(270deg, #f7f7f7, transparent); }
+    .lotr-track { display: flex; width: max-content; gap: 12px; animation: lotr-drift 76s linear infinite; will-change: transform; }
+    .lotr-carousel:hover .lotr-track, .lotr-carousel:focus-within .lotr-track { animation-play-state: paused; }
+    .lotr-card { width: 132px; flex: 0 0 132px; overflow: hidden; border-radius: 14px; background: #e8e8e8; box-shadow: 0 4px 14px rgba(0,0,0,.09); }
+    .lotr-portrait { width: 100%; aspect-ratio: 3 / 4; background-image: url('/assets/lotr-characters.jpg'); background-size: 400% 200%; background-repeat: no-repeat; }
+    .lotr-name { padding: 8px 4px 10px; text-align: center; font-size: 12px; font-weight: 700; color: #333; background: #fff; }
+    @keyframes lotr-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 420px) { .lotr-card { width: 116px; flex-basis: 116px; } .lotr-track { gap: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .lotr-track { animation: none; } .lotr-carousel { overflow-x: auto; } }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen bg-light-surface flex flex-col items-center px-page-margin py-gutter-xl">
@@ -164,6 +179,36 @@
             <button class="quote-dot w-2.5 h-2.5 rounded-full bg-light-outline-variant" aria-label="Citação 3" aria-pressed="false" data-quote="2"></button>
           </div>
         </figure>
+
+
+        <section class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-lg shadow-sm" aria-label="Personagens de O Senhor dos Anéis">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="text-left">
+              <h2 class="font-label text-label-lg text-light-on-surface">Uma jornada pela Terra-média</h2>
+              <p class="font-body text-label-sm text-light-on-surface-variant">Personagens de O Senhor dos Anéis</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="lotr-carousel" aria-label="Carrossel automático de sete personagens. Passe o mouse para pausar.">
+            <div class="lotr-track">
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Gandalf, o mago cinzento" style="background-position:0% 0%"></div><div class="lotr-name">Gandalf</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Frodo Bolseiro, o hobbit" style="background-position:33.333% 0%"></div><div class="lotr-name">Frodo</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Aragorn, o guardião" style="background-position:66.667% 0%"></div><div class="lotr-name">Aragorn</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Legolas, o elfo arqueiro" style="background-position:100% 0%"></div><div class="lotr-name">Legolas</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Gimli, o guerreiro anão" style="background-position:0% 100%"></div><div class="lotr-name">Gimli</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Arwen, a princesa élfica" style="background-position:33.333% 100%"></div><div class="lotr-name">Arwen</div></div>
+              <div class="lotr-card"><div class="lotr-portrait" role="img" aria-label="Galadriel, a senhora de Lothlórien" style="background-position:66.667% 100%"></div><div class="lotr-name">Galadriel</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:0% 0%"></div><div class="lotr-name">Gandalf</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:33.333% 0%"></div><div class="lotr-name">Frodo</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:66.667% 0%"></div><div class="lotr-name">Aragorn</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:100% 0%"></div><div class="lotr-name">Legolas</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:0% 100%"></div><div class="lotr-name">Gimli</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:33.333% 100%"></div><div class="lotr-name">Arwen</div></div>
+              <div class="lotr-card" aria-hidden="true"><div class="lotr-portrait" style="background-position:66.667% 100%"></div><div class="lotr-name">Galadriel</div></div>
+            </div>
+          </div>
+          <p class="mt-2 text-center font-body text-label-sm text-light-on-surface-variant">Movimento contínuo e lento · pausa ao passar o cursor</p>
+        </section>
 
         <section class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-lg shadow-sm" aria-label="Player de música clássica">
           <div class="flex items-center gap-3 mb-3">
