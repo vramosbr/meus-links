@@ -89,6 +89,49 @@
   <style>
     .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
   </style>
+
+  <style id="page-motion">
+    :root { scroll-behavior: smooth; }
+    body {
+      background-image: radial-gradient(ellipse at 12% 8%, rgba(51,51,51,.045), transparent 38%),
+                        radial-gradient(ellipse at 88% 75%, rgba(51,51,51,.035), transparent 42%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: ""; position: fixed; inset: -35%; z-index: -1; pointer-events: none;
+      background: conic-gradient(from 0deg, transparent, rgba(51,51,51,.025), transparent 35%, rgba(51,51,51,.018), transparent 70%);
+      animation: ambient-drift 34s linear infinite;
+    }
+    @keyframes ambient-drift { to { transform: rotate(360deg); } }
+    @keyframes page-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes avatar-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes soft-glow { 0%,100% { box-shadow: 0 4px 18px rgba(0,0,0,.045); } 50% { box-shadow: 0 8px 26px rgba(0,0,0,.10); } }
+    body.motion-ready header, body.motion-ready main > section, body.motion-ready main > nav, body.motion-ready footer {
+      animation: page-enter .75s cubic-bezier(.2,.7,.2,1) both;
+    }
+    body.motion-ready header { animation-delay: .05s; }
+    body.motion-ready main > section:nth-child(1) { animation-delay: .13s; }
+    body.motion-ready main > section:nth-child(2) { animation-delay: .23s; }
+    body.motion-ready main > section:nth-child(3) { animation-delay: .33s; }
+    body.motion-ready main > nav { animation-delay: .4s; }
+    body.motion-ready footer { animation-delay: .48s; }
+    main > section[aria-label="Perfil"] img { animation: avatar-float 5s ease-in-out infinite; }
+    main a, main button, header a, header button {
+      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+    }
+    main a:hover, main button:hover, header a:hover, header button:hover {
+      transform: translateY(-3px);
+    }
+    #quote-card { animation: soft-glow 6s ease-in-out infinite; }
+    #quote-text { transition: opacity .38s ease, transform .38s ease; }
+    #quote-text.quote-leaving { opacity: 0; transform: translateY(7px); }
+    .scroll-reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .scroll-reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen bg-light-surface flex flex-col items-center px-page-margin py-gutter-xl">
@@ -250,9 +293,9 @@
       quoteDots.forEach(function (dot) {
         dot.addEventListener('click', function () { showQuote(Number(dot.getAttribute('data-quote'))); });
       });
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.setInterval(function () { showQuote((quoteIndex + 1) % quotes.length); }, 6500);
-      }
+      // O carrossel continua automático; em dispositivos com movimento reduzido,
+      // a troca permanece, mas a transição visual é simplificada pelo CSS.
+      window.setInterval(function () { showQuote((quoteIndex + 1) % quotes.length); }, 6500);
 
       var audio = document.getElementById('classical-audio');
       var trackSelect = document.getElementById('classical-track');
@@ -269,6 +312,27 @@
         audio.load();
         audio.play().catch(function () {});
       });
+
+
+      // Animação de entrada e revelação suave dos elementos durante a rolagem.
+      document.body.classList.add('motion-ready');
+      var revealTargets = document.querySelectorAll('main > section, main > nav, main > a, footer');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(function (element, index) {
+          if (index > 2) {
+            element.classList.add('scroll-reveal');
+            revealObserver.observe(element);
+          }
+        });
+      }
 
       var shareBtn = document.getElementById('share-page-btn');
       if (shareBtn) {
